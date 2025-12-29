@@ -1,22 +1,22 @@
 
-# ChronoNewsAPI
+# Chrono-News-API
 
-ChronoNewsAPI is a RESTful web service API designed for minimal news platform management. It is built using Golang and the Chi router. This API provides management of news posts, categories, and accounts, including the account reset process.
+Chrono-News-API is a RESTful web service API designed for minimal news platform management. It is built using Golang and the Chi router. This API provides management of news posts, categories, and accounts, including the account reset process.
 
 ## Key Features
 
 * **Asynchronous Image Handling**: To ensure a fast and responsive API, image uploads are handled asynchronously. The API receives an image, saves it, and immediately queues it for background processing without blocking the user's request.
 * **Flexible Storage Support (S3 & Local)**: Supports saving media assets either to the local file system or to S3-compatible cloud object storage (e.g., AWS S3, Cloudflare R2). This ensures scalability for production environments while maintaining simplicity for development.
-* **Decoupled Architecture**: Resource-intensive tasks like image compression (to WebP), file cleanup, and system maintenance are offloaded to a dedicated background worker, **[ChronoNewsScheduler](https://github.com/ScrKiddie/ChronoNewsScheduler)**. This separation of concerns keeps the API lightweight and highly available.
+* **Decoupled Architecture**: Resource-intensive tasks like image compression (to WebP), file cleanup, and system maintenance are offloaded to a dedicated background worker, **[Chrono-News-Scheduler](https://github.com/Hilmi-Raif/Chrono-News-Scheduler)**. This separation of concerns keeps the API lightweight and highly available.
 * **Dynamic Content Rebuilding**: The API dynamically injects processed image URLs (CDN or Local) back into the news content upon retrieval, ensuring that users always see the most up-to-date, optimized images without the API having to store large, pre-rendered content.
 * **Comprehensive Management**: Provides complete CRUD (Create, Read, Update, Delete) operations for news posts, categories, and user accounts with role-based access control.
 
 ## Service Architecture
 
-This project is part of a larger ecosystem and works in tandem with **[ChronoNewsScheduler](https://github.com/ScrKiddie/ChronoNewsScheduler)**, a dedicated background job processor.
+This project is part of a larger ecosystem and works in tandem with **[Chrono-News-Scheduler](https://github.com/Hilmi-Raif/Chrono-News-Scheduler)**, a dedicated background job processor.
 
-* **ChronoNewsAPI (This Project)**: Acts as the primary interface for clients. It handles authentication, data validation, and management of database records. Its main responsibility is to remain fast and highly available.
-* **[ChronoNewsScheduler](https://github.com/ScrKiddie/ChronoNewsScheduler)**: A robust Go-based worker that handles asynchronous tasks offloaded by the API. Its responsibilities include image compression to WebP, scheduled cleanup of old files, and recovering stuck tasks to ensure system reliability.
+* **Chrono-News-API (This Project)**: Acts as the primary interface for clients. It handles authentication, data validation, and management of database records. Its main responsibility is to remain fast and highly available.
+* **[Chrono-News-Scheduler](https://github.com/Hilmi-Raif/Chrono-News-Scheduler)**: A robust Go-based worker that handles asynchronous tasks offloaded by the API. Its responsibilities include image compression to WebP, scheduled cleanup of old files, and recovering stuck tasks to ensure system reliability.
 
 This separation of concerns allows the API to stay lightweight and responsive, while complex or long-running jobs are processed efficiently in the background.
 
@@ -32,7 +32,7 @@ This separation of concerns allows the API to stay lightweight and responsive, w
 
 ## Example Client Application
 
-An example client application that consumes this API can be found here: **[ChronoNews](https://github.com/ScrKiddie/ChronoNews)**. This client demonstrates how to interact with the ChronoNewsAPI to build a complete news platform.
+An example client application that consumes this API can be found here: **[Chrono-News](https://github.com/Hilmi-Raif/Chrono-News)**. This client demonstrates how to interact with the Chrono-News-API to build a complete news platform.
 
 ## Documentation
 
