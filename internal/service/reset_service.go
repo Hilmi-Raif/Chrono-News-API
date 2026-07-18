@@ -12,6 +12,7 @@ import (
 	"fmt"
 	"html/template"
 	"log/slog"
+	"strings"
 	"time"
 
 	"github.com/go-playground/validator/v10"
@@ -147,6 +148,8 @@ func (s *ResetService) ResetEmail(ctx context.Context, request *model.ResetEmail
 }
 
 func (s *ResetService) Reset(ctx context.Context, request *model.ResetRequest) error {
+	request.Code = strings.TrimSpace(request.Code)
+
 	if err := s.Validator.Struct(request); err != nil {
 		slog.Error("Validation failed for reset password request", "error", err)
 		return utility.ErrBadRequest
